@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>戴润民 · 游戏策划作品集｜战斗 / 系统设计</title>
+<meta name="description" content="戴润民（Sisyphos）· 香港大学计算机科学硕士在读。求职方向：游戏策划（战斗 / 系统）。能自己写原型验证设计的策划，Unity 2D ACT 项目作者。2028 届。">
+<meta property="og:title" content="戴润民 Sisyphos · 游戏策划作品集">
+<meta property="og:description" content="香港大学 CS 硕士在读 · 求职游戏策划 · 会写代码的战斗/系统策划 · Unity 2D ACT 项目作者">
+<meta property="og:type" content="website">
+
+<!--
+============================================================
+  待补位内容（Ctrl+F 搜索标记）
+============================================================
+  [ ] resume.pdf      把简历 PDF 放在同目录，命名 resume.pdf
+  [ ] 作品封面         搜索 .cover-art，加 style="background-image:url('xx.jpg')"
+  [ ] 项目链接         搜 href="#" 换成 GitHub / B站 / 演示视频
+  [ ] Steam 资料目前 private，需改为公开（见交付说明）
+============================================================
+-->
+
+<style>
+:root{
+  --bg:#08090c;
+  --bg-2:#0b0d12;
+  --surface:#11141b;
+  --surface-2:#161a23;
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.16);
+  --text:#eef0f4;
+  --text-2:#c3c9d6;
+  --muted:#868e9f;
+  --accent:#ff5c33;
+  --accent-2:#4cc9f0;
+  --accent-grad:linear-gradient(135deg,#ff5c33 0%,#ff9d3d 100%);
+  --radius:16px;
+  --maxw:1180px;
+  --font-sans:"Inter","HarmonyOS Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --font-mono:"JetBrains Mono","SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font-sans);font-size:16px;line-height:1.72;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3,h4{margin:0;line-height:1.18;font-weight:700;letter-spacing:-.02em}
+::selection{background:var(--accent);color:#fff}
+
+.grain{
+  position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.26;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+.cursor{
+  position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;
+  background:var(--accent);z-index:9999;pointer-events:none;
+  transform:translate(-50%,-50%);transition:width .25s var(--ease),height .25s var(--ease);
+  mix-blend-mode:screen;opacity:0;
+}
+.cursor.hot{width:44px;height:44px;background:rgba(255,92,51,.16);border:1px solid rgba(255,92,51,.6)}
+@media (pointer:fine){.cursor{opacity:1}}
+@media (hover:none){.cursor{display:none}}
+
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+/* ---------- 导航 ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  transition:background .4s,border-color .4s,backdrop-filter .4s;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  background:rgba(8,9,12,.72);backdrop-filter:blur(16px) saturate(140%);
+  border-bottom-color:var(--line);
+}
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;padding:0 28px;height:70px;
+  display:flex;align-items:center;gap:32px;
+}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:13px;letter-spacing:.1em}
+.logo-mark{
+  width:26px;height:26px;border-radius:7px;background:var(--accent-grad);
+  display:grid;place-items:center;font-size:12px;font-weight:800;color:#0a0a0a;
+  font-family:var(--font-mono);letter-spacing:0;
+}
+.logo b{font-weight:600;color:var(--text)}
+.logo span{color:var(--muted)}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{
+  position:relative;padding:8px 14px;border-radius:99px;font-size:14px;color:var(--text-2);
+  transition:color .25s,background .25s;
+}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.nav-links a.active{color:var(--text)}
+.nav-links a.active::after{
+  content:"";position:absolute;left:50%;bottom:2px;width:4px;height:4px;border-radius:50%;
+  background:var(--accent);transform:translateX(-50%);
+}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;justify-content:center;
+  padding:11px 20px;border-radius:99px;font-size:14px;font-weight:600;
+  border:1px solid var(--line-strong);background:rgba(255,255,255,.03);color:var(--text);
+  transition:transform .25s var(--ease),background .25s,border-color .25s,box-shadow .3s;
+  cursor:pointer;
+}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.07)}
+.btn-primary{
+  background:var(--accent-grad);border:none;color:#0b0705;
+  box-shadow:0 8px 28px -8px rgba(255,92,51,.6);
+}
+.btn-primary:hover{box-shadow:0 14px 36px -10px rgba(255,92,51,.75)}
+.btn svg{width:15px;height:15px}
+.menu-btn{display:none;background:none;border:0;color:var(--text);cursor:pointer;padding:8px}
+.menu-btn span{display:block;width:22px;height:1.5px;background:currentColor;margin:5px 0;transition:.3s var(--ease)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px 0 70px;overflow:hidden}
+#dots{position:absolute;inset:0;z-index:0}
+.hero-grid{
+  position:absolute;inset:0;z-index:0;opacity:.45;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse 80% 65% at 50% 42%,#000 10%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 65% at 50% 42%,#000 10%,transparent 78%);
+}
+.hero-glow{
+  position:absolute;z-index:0;width:900px;height:900px;border-radius:50%;pointer-events:none;
+  left:var(--mx,50%);top:var(--my,40%);transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,92,51,.13),transparent 62%);
+  transition:left .6s var(--ease),top .6s var(--ease);
+}
+.hero-inner{
+  position:relative;z-index:2;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 28px;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);
+  font-size:12px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:26px;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent)}
+h1.hero-title{
+  font-size:clamp(2.9rem,6.2vw,5rem);font-weight:800;letter-spacing:-.045em;line-height:1;margin-bottom:22px;
+}
+h1.hero-title em{
+  font-style:normal;
+  background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+h1.hero-title small{
+  display:block;font-size:.3em;font-family:var(--font-mono);font-weight:400;letter-spacing:.14em;
+  color:var(--muted);margin-top:14px;
+}
+.hero-role{
+  font-family:var(--font-mono);font-size:clamp(.95rem,1.6vw,1.1rem);color:var(--text-2);
+  margin-bottom:22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.hero-role .slash{color:var(--accent);opacity:.6}
+#typed{color:var(--accent-2);font-weight:600}
+.caret{display:inline-block;width:8px;height:1.05em;background:var(--accent-2);vertical-align:-.15em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-desc{max-width:540px;color:var(--text-2);font-size:1.02rem;margin-bottom:36px}
+.hero-desc b{color:var(--text);font-weight:600;box-shadow:inset 0 -.5em 0 rgba(255,92,51,.18)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-meta{
+  display:flex;gap:32px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap;
+}
+.hero-meta div{font-size:11px;font-family:var(--font-mono);color:var(--muted);letter-spacing:.08em}
+.hero-meta strong{display:block;font-size:14.5px;color:var(--text);letter-spacing:0;margin-top:5px;font-weight:600;font-family:var(--font-sans)}
+
+/* Player Card */
+.hud{
+  position:relative;background:linear-gradient(165deg,rgba(24,28,38,.92),rgba(12,14,19,.96));
+  border:1px solid var(--line-strong);border-radius:20px;padding:26px;
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(10px);animation:floatIn .9s var(--ease) both;
+}
+@keyframes floatIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+.hud::before,.hud::after{
+  content:"";position:absolute;width:16px;height:16px;border:1.5px solid var(--accent);pointer-events:none;
+}
+.hud::before{top:-1px;left:-1px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
+.hud::after{bottom:-1px;right:-1px;border-left:0;border-top:0;border-radius:0 0 6px 0}
+.hud-top{
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;color:var(--muted);
+  padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px;
+}
+.dot-live{display:inline-block;width:6px;height:6px;border-radius:50%;background:#39d98a;margin-right:7px;box-shadow:0 0 10px #39d98a;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hud-body{display:flex;gap:16px;align-items:center;margin-bottom:22px}
+.hud-avatar{
+  width:64px;height:64px;border-radius:14px;flex:0 0 auto;overflow:hidden;
+  background:linear-gradient(140deg,#2a3142,#171b24);border:1px solid var(--line-strong);
+  display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;color:var(--muted);
+}
+.hud-avatar img{width:100%;height:100%;object-fit:cover}
+.hud-name{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.hud-name span{font-family:var(--font-mono);font-size:11px;color:var(--muted);font-weight:400;letter-spacing:.1em;margin-left:6px}
+.hud-class{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:.08em;margin-top:5px}
+.hud-bars{display:grid;gap:12px;margin-bottom:20px}
+.bar-row{display:grid;grid-template-columns:66px 1fr 26px;align-items:center;gap:12px;font-family:var(--font-mono);font-size:10.5px;color:var(--muted)}
+.bar-track{height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:99px;background:var(--accent-grad);transition:width 1.3s var(--ease)}
+.bar-fill.cyan{background:linear-gradient(135deg,#4cc9f0,#7b8cff)}
+.bar-val{text-align:right;color:var(--text-2)}
+.hud-status{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;
+  padding:10px;border-radius:10px;color:#39d98a;
+  background:rgba(57,217,138,.08);border:1px solid rgba(57,217,138,.22);
+}
+.scroll-hint{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+}
+.scroll-hint i{display:block;width:1px;height:34px;background:linear-gradient(var(--accent),transparent);animation:drop 1.9s infinite}
+@keyframes drop{0%{opacity:0;transform:scaleY(.2)}40%{opacity:1}100%{opacity:0;transform:scaleY(1)}}
+
+/* ---------- 战绩条 ---------- */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:44px 28px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat-num{
+  font-family:var(--font-mono);font-size:clamp(2rem,3.4vw,2.9rem);font-weight:700;
+  letter-spacing:-.03em;line-height:1;background:var(--accent-grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stat-num small{font-size:.45em;margin-left:2px;letter-spacing:0}
+.stat-label{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.04em}
+
+/* ---------- 通用 ---------- */
+section{position:relative;scroll-margin-top:80px}
+.sec{padding:110px 0}
+.sec-head{margin-bottom:56px;max-width:740px}
+.sec-index{
+  font-family:var(--font-mono);font-size:12px;color:var(--accent);letter-spacing:.2em;
+  display:flex;align-items:center;gap:12px;margin-bottom:18px;
+}
+.sec-index::after{content:"";flex:0 0 60px;height:1px;background:linear-gradient(90deg,var(--accent),transparent)}
+.sec-title{font-size:clamp(1.9rem,3.6vw,2.75rem);letter-spacing:-.035em;margin-bottom:16px}
+.sec-desc{color:var(--muted);font-size:1rem}
+
+/* ---------- 关于 ---------- */
+.about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:64px;align-items:start}
+.about-list{display:grid;gap:18px}
+.about-list li{position:relative;padding-left:26px;color:var(--text-2);font-size:1rem}
+.about-list li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:1.5px;background:var(--accent)}
+.about-list b{color:var(--text);font-weight:600}
+.about-list .hl{color:var(--accent);font-weight:600;font-family:var(--font-mono);font-size:.94em}
+.about-side{display:grid;gap:14px}
+.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.info-card .k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.18em;color:var(--muted);margin-bottom:8px}
+.info-card .v{font-size:15px;font-weight:600;line-height:1.5}
+.info-card .v small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:4px}
+
+/* ---------- 作品 ---------- */
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+.filter button{
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;padding:9px 16px;border-radius:99px;
+  background:transparent;border:1px solid var(--line);color:var(--muted);cursor:pointer;
+  transition:.25s var(--ease);
+}
+.filter button:hover{color:var(--text);border-color:var(--line-strong)}
+.filter button.on{background:var(--text);color:#0a0a0a;border-color:var(--text);font-weight:600}
+.works-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.work-card{
+  position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  transition:transform .45s var(--ease),border-color .45s,box-shadow .45s;
+  display:flex;flex-direction:column;
+}
+.work-card:hover{transform:translateY(-6px);border-color:rgba(255,92,51,.4);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.work-card.wide{grid-column:span 2}
+.work-media{position:relative;aspect-ratio:16/9;overflow:hidden;display:block;background:#0a0c11}
+.work-card.wide .work-media{aspect-ratio:21/9}
+.cover-art{
+  position:absolute;inset:0;transition:transform .7s var(--ease);
+  background:
+    radial-gradient(110% 85% at 18% 12%,rgba(255,92,51,.55),transparent 58%),
+    radial-gradient(90% 80% at 88% 88%,rgba(76,201,240,.32),transparent 62%),
+    linear-gradient(155deg,#1a1f2b,#0a0c11);
+}
+.work-card:nth-child(2) .cover-art{
+  background:
+    radial-gradient(100% 90% at 80% 15%,rgba(76,201,240,.45),transparent 60%),
+    radial-gradient(90% 80% at 10% 90%,rgba(123,140,255,.35),transparent 62%),
+    linear-gradient(155deg,#141b26,#090b10);
+}
+.work-card:nth-child(3) .cover-art{
+  background:
+    radial-gradient(110% 90% at 25% 80%,rgba(255,157,61,.42),transparent 58%),
+    radial-gradient(80% 70% at 92% 10%,rgba(255,92,51,.3),transparent 60%),
+    linear-gradient(155deg,#231a14,#0b0908);
+}
+.work-card:nth-child(4) .cover-art{
+  background:
+    radial-gradient(100% 85% at 70% 20%,rgba(57,217,138,.32),transparent 60%),
+    radial-gradient(90% 80% at 5% 95%,rgba(76,201,240,.3),transparent 62%),
+    linear-gradient(155deg,#12201c,#080b0a);
+}
+.work-card:nth-child(5) .cover-art{
+  background:
+    radial-gradient(110% 90% at 15% 25%,rgba(186,120,255,.38),transparent 60%),
+    radial-gradient(90% 80% at 90% 85%,rgba(255,92,51,.3),transparent 62%),
+    linear-gradient(155deg,#1c1626,#0a0810);
+}
+.work-card:nth-child(6) .cover-art{
+  background:
+    radial-gradient(100% 90% at 85% 75%,rgba(255,214,61,.3),transparent 58%),
+    radial-gradient(90% 80% at 10% 10%,rgba(255,92,51,.33),transparent 62%),
+    linear-gradient(155deg,#211d13,#0c0a08);
+}
+.work-media::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  opacity:.32;mix-blend-mode:overlay;
+}
+.work-card:hover .cover-art{transform:scale(1.06)}
+.work-no{
+  position:absolute;left:20px;bottom:8px;font-family:var(--font-mono);font-size:64px;font-weight:700;
+  color:rgba(255,255,255,.1);letter-spacing:-.04em;line-height:1;pointer-events:none;
+}
+.work-badges{position:absolute;top:16px;left:16px;display:flex;gap:7px;flex-wrap:wrap}
+.badge{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;padding:5px 9px;border-radius:6px;
+  background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);color:#fff;
+}
+.badge.on{background:rgba(23,45,80,.75);border-color:rgba(102,192,244,.4)}
+.badge.game{background:rgba(60,24,16,.8);border-color:rgba(255,92,51,.45)}
+.work-hover{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:rgba(6,7,10,.52);backdrop-filter:blur(3px);opacity:0;transition:opacity .4s;
+}
+.work-hover span{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;padding:12px 22px;
+  border:1px solid rgba(255,255,255,.35);border-radius:99px;transform:translateY(8px);transition:transform .4s var(--ease);
+}
+.work-card:hover .work-hover{opacity:1}
+.work-card:hover .work-hover span{transform:none}
+.work-body{padding:22px 24px 24px;flex:1;display:flex;flex-direction:column}
+.work-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.work-top h3{font-size:1.2rem;letter-spacing:-.02em}
+.work-year{font-family:var(--font-mono);font-size:11px;color:var(--muted);flex:0 0 auto}
+.work-desc{font-size:13.8px;color:var(--muted);line-height:1.72;margin:0 0 14px}
+.work-desc b{color:var(--text-2);font-weight:600}
+.result{
+  display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11px;
+  color:var(--accent);background:rgba(255,92,51,.09);border:1px solid rgba(255,92,51,.25);
+  padding:5px 10px;border-radius:6px;margin-bottom:16px;align-self:flex-start;
+}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.tags li{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.03em;padding:4px 10px;border-radius:6px;
+  color:var(--text-2);background:rgba(255,255,255,.05);border:1px solid var(--line);
+}
+.tags li.hl{color:var(--accent);background:rgba(255,92,51,.1);border-color:rgba(255,92,51,.28)}
+.work-card.hide{display:none}
+.work-card[id]{scroll-margin-top:96px}
+.work-media .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease)}
+.work-card:hover .work-media .shot{transform:scale(1.04)}
+.work-media.has-img::after{opacity:.10}
+.work-points{display:grid;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.work-points li{position:relative;padding-left:16px;font-size:13.2px;color:var(--text-2);line-height:1.72}
+.work-points li::before{content:"";position:absolute;left:0;top:.78em;width:6px;height:1px;background:var(--accent)}
+.work-points b{color:var(--text);font-weight:600}
+.work-shots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 18px}
+.work-shots.one{grid-template-columns:1fr}
+.work-shots a{display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0a0c11}
+.work-shots.one a{aspect-ratio:16/10}
+.work-shots img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .5s var(--ease)}
+.work-shots a:hover img{transform:scale(1.04)}
+.work-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:auto}
+.work-foot .tags{margin-top:0}
+.work-links{display:flex;gap:14px;flex-wrap:wrap}
+.work-link{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);letter-spacing:.02em;border-bottom:1px solid rgba(255,92,51,.35);padding-bottom:2px;transition:.25s}
+.work-link:hover{color:#fff;border-color:#fff}
+
+/* ---------- 经历 ---------- */
+.timeline{position:relative;padding-left:34px}
+.timeline::before{
+  content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;
+  background:linear-gradient(180deg,var(--accent),rgba(255,92,51,.25) 40%,var(--line) 90%);
+}
+.tl-item{position:relative;padding-bottom:48px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{
+  position:absolute;left:-34px;top:9px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 4px rgba(255,92,51,.1);
+}
+.tl-meta{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--muted);margin-bottom:10px}
+.tl-item h3{font-size:1.14rem;margin-bottom:4px}
+.tl-org{color:var(--accent);font-weight:600}
+.tl-item .tl-list{margin:14px 0 16px;display:grid;gap:8px}
+.tl-item .tl-list li{position:relative;padding-left:18px;font-size:14px;color:var(--text-2);line-height:1.72}
+.tl-item .tl-list li::before{content:"";position:absolute;left:0;top:.74em;width:6px;height:1px;background:var(--muted)}
+.tl-item .tl-list b{color:var(--text);font-weight:600}
+
+/* ---------- 游戏阅历 ---------- */
+.play-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;margin-bottom:32px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+.panel-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;color:var(--muted);
+  padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:6px;
+}
+.panel-head em{font-style:normal;font-size:10px;color:rgba(255,255,255,.28);letter-spacing:.1em}
+.play-row{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(60px,1fr) 52px;
+  align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.045);
+}
+.play-row:last-child{border-bottom:0}
+.pr-name{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-name em{display:block;font-style:normal;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px;letter-spacing:.02em}
+.pr-track{height:4px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.pr-track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff5c33,#ff9d3d);transition:width 1.2s var(--ease)}
+.pr-hour{font-family:var(--font-mono);font-size:11px;color:var(--text-2);text-align:right}
+
+.taste-rows{display:grid;gap:15px;margin-top:18px}
+.taste-row{display:grid;grid-template-columns:1fr 30px;gap:10px;font-size:12.5px;color:var(--text-2)}
+.taste-row .tl{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);margin-bottom:7px;display:block}
+.taste-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.taste-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4cc9f0,#7b8cff);transition:width 1.4s var(--ease)}
+.taste-val{font-family:var(--font-mono);font-size:10.5px;color:var(--muted);text-align:right;align-self:end;padding-bottom:1px}
+
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.case-item{
+  background:linear-gradient(165deg,var(--surface-2),var(--surface));border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px;transition:.35s var(--ease);
+}
+.case-item:hover{border-color:rgba(255,92,51,.35);transform:translateY(-3px)}
+.case-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:10px}
+.case-head h4{font-size:15px}
+.case-hours{font-family:var(--font-mono);font-size:10.5px;color:var(--accent);flex:0 0 auto}
+.case-item p{margin:0;font-size:13.2px;color:var(--muted);line-height:1.75}
+.case-item p b{color:var(--text-2);font-weight:600}
+.note{font-family:var(--font-mono);font-size:10.5px;color:rgba(255,255,255,.28);margin-top:18px;letter-spacing:.04em}
+
+/* ---------- 技能 ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:18px}
+.skill-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.skill-group h4{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--muted);
+  margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line);font-weight:400;
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{
+  font-size:12.5px;padding:6px 11px;border-radius:8px;color:var(--text-2);
+  background:rgba(255,255,255,.04);border:1px solid var(--line);transition:.25s;
+}
+.chips span:hover{color:var(--text);border-color:var(--line-strong);background:rgba(255,255,255,.08)}
+.chips span.core{color:var(--accent);background:rgba(255,92,51,.1);border-color:rgba(255,92,51,.3);font-weight:600}
+
+/* ---------- 联系 ---------- */
+.contact{padding:110px 0 80px;position:relative;overflow:hidden}
+.contact::before{
+  content:"";position:absolute;left:50%;top:0;width:760px;height:360px;transform:translateX(-50%);
+  background:radial-gradient(ellipse,rgba(255,92,51,.14),transparent 70%);pointer-events:none;
+}
+.contact .sec-index{justify-content:center}
+.contact .sec-index::after{display:none}
+.contact .sec-index::before{content:"";width:60px;height:1px;background:linear-gradient(270deg,var(--accent),transparent)}
+.contact h2{font-size:clamp(2rem,4.6vw,3.3rem);letter-spacing:-.04em;margin-bottom:18px;line-height:1.08;text-align:center}
+.contact .lead{color:var(--muted);max-width:560px;margin:0 auto 46px;text-align:center}
+.outlet-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:44px}
+.outlet{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;
+  transition:.3s var(--ease);position:relative;overflow:hidden;
+}
+.outlet:hover{transform:translateY(-3px);border-color:rgba(255,92,51,.4);background:var(--surface-2)}
+.outlet .o-k{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.2em;color:var(--muted);margin-bottom:10px}
+.outlet .o-v{font-size:14px;font-weight:600;margin-bottom:3px}
+.outlet .o-d{font-size:11.5px;color:var(--muted)}
+.outlet svg{position:absolute;right:16px;top:16px;width:15px;height:15px;color:var(--muted);opacity:.55;transition:.3s}
+.outlet:hover svg{color:var(--accent);opacity:1}
+.contact-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.contact-row a{
+  display:flex;align-items:center;gap:9px;padding:13px 22px;border-radius:99px;
+  border:1px solid var(--line);font-size:13.5px;color:var(--text-2);transition:.3s var(--ease);
+  font-family:var(--font-mono);letter-spacing:.02em;
+}
+.contact-row a:hover{color:var(--text);border-color:var(--accent);background:rgba(255,92,51,.08);transform:translateY(-2px)}
+.contact-row svg{width:15px;height:15px}
+
+footer{border-top:1px solid var(--line);padding:30px 0}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot-inner p{margin:0;font-size:12px;color:var(--muted);font-family:var(--font-mono);letter-spacing:.04em}
+.to-top{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--muted);
+  display:flex;align-items:center;gap:8px;transition:color .25s;
+}
+.to-top:hover{color:var(--accent)}
+
+/* ---------- 动效 ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr;gap:44px}
+  .hero{padding-top:110px}
+  .hud{max-width:420px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .works-grid{grid-template-columns:1fr}
+  .work-card.wide{grid-column:span 1}
+  .work-card.wide .work-media{aspect-ratio:16/9}
+  .play-grid{grid-template-columns:1fr}
+  .case-grid{grid-template-columns:1fr}
+  .outlet-grid{grid-template-columns:repeat(2,1fr)}
+  .sec{padding:80px 0}
+}
+@media (max-width:720px){
+  .wrap,.nav-inner,.hero-inner{padding:0 20px}
+  .nav-links{
+    position:fixed;inset:70px 0 auto 0;flex-direction:column;gap:2px;padding:18px 20px 26px;
+    background:rgba(8,9,12,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);
+    transform:translateY(-140%);transition:transform .4s var(--ease);margin:0;
+  }
+  .nav-links.open{transform:none}
+  .nav-links a{padding:13px 4px;font-size:15px;border-radius:0;border-bottom:1px solid var(--line)}
+  .nav-links a.active::after{display:none}
+  .nav-links a.active{color:var(--accent)}
+  .menu-btn{display:block;margin-left:auto}
+  .nav-cta{display:none}
+  .hero-meta{gap:20px}
+  .outlet-grid{grid-template-columns:1fr}
+  .work-no{font-size:46px}
+  .play-row{grid-template-columns:minmax(0,1fr) 46px;gap:10px}
+  .play-row .pr-track{display:none}
+  .panel{padding:22px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- ======================= 导航 ======================= -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <span class="logo-mark">S</span>
+      <b>戴润民</b><span>／Sisyphos</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">关于</a>
+      <a href="#works">作品</a>
+      <a href="#experience">经历</a>
+      <a href="#player">游戏</a>
+      <a href="#skills">技能</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <a href="resume.pdf" class="btn btn-primary nav-cta" target="_blank" rel="noopener">
+      简历 PDF
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="菜单"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ======================= Hero ======================= -->
+<section class="hero" id="home">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-glow" id="glow" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="eyebrow">Portfolio 2026 · 求职中</div>
+      <h1 class="hero-title">戴润民<small>SISYPHOS</small></h1>
+      <div class="hero-role">
+        <span class="slash">/</span>
+        <span id="typed">游戏策划</span><span class="caret"></span>
+        <span class="slash">/</span>
+        <span>2028 届</span>
+      </div>
+      <p class="hero-desc">
+        香港大学计算机科学硕士在读。求职方向是<b>游戏策划（战斗 / 系统）</b>。
+        做过 2D 动作原型、GameJam 上线作品和星际 2 录像分析工具——从 <b>状态机、Hitbox 判定到 Hitstop 手感</b>都自己写；
+        也做过 3 段大模型应用工程实习，习惯把方案写成文档、再用原型验证一遍。
+      </p>
+      <div class="hero-cta">
+        <a href="#works" class="btn btn-primary">
+          查看作品
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+        </a>
+        <a href="#contact" class="btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          联系我
+        </a>
+      </div>
+      <div class="hero-meta">
+        <div>BASE<strong>香港 · 厦门</strong></div>
+        <div>EDU<strong>香港大学 CS 硕士</strong></div>
+        <div>SEEKING<strong>游戏策划 · 2028 届</strong></div>
+      </div>
+    </div>
+
+    <aside class="hud">
+      <div class="hud-top">
+        <span><i class="dot-live"></i>PLAYER CARD</span>
+        <span>PROFILE 001</span>
+      </div>
+      <div class="hud-body">
+        <div class="hud-avatar">
+          <img src="https://avatars.fastly.steamstatic.com/61fb61b5eed2b63d7974f77980c19a547c3c99a2_full.jpg"
+               alt="戴润民" onerror="this.style.display='none';this.parentNode.textContent='S';">
+        </div>
+        <div>
+          <div class="hud-name">戴润民<span>RUNMIN DAI</span></div>
+          <div class="hud-class">GAME DESIGNER · TECH-SAVVY</div>
+        </div>
+      </div>
+      <div class="hud-bars">
+        <div class="bar-row"><span>战斗设计</span><div class="bar-track"><i class="bar-fill" data-w="88"></i></div><span class="bar-val">88</span></div>
+        <div class="bar-row"><span>关卡节奏</span><div class="bar-track"><i class="bar-fill" data-w="78"></i></div><span class="bar-val">78</span></div>
+        <div class="bar-row"><span>系统 / 数值</span><div class="bar-track"><i class="bar-fill cyan" data-w="74"></i></div><span class="bar-val">74</span></div>
+        <div class="bar-row"><span>原型实现</span><div class="bar-track"><i class="bar-fill cyan" data-w="84"></i></div><span class="bar-val">84</span></div>
+      </div>
+      <div class="hud-status"><i class="dot-live"></i>状态：开放 2028 届策划岗</div>
+    </aside>
+  </div>
+
+  <div class="scroll-hint"><span>SCROLL</span><i></i></div>
+</section>
+
+<!-- ======================= 战绩 ======================= -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat"><div class="stat-num"><span data-count="8">0</span></div><div class="stat-label">个完整项目</div></div>
+    <div class="stat"><div class="stat-num"><span data-count="3">0</span></div><div class="stat-label">段企业实习</div></div>
+    <div class="stat"><div class="stat-num"><span data-count="3">0</span></div><div class="stat-label">套 Unity 原型</div></div>
+    <div class="stat"><div class="stat-num"><span data-count="1">0</span></div><div class="stat-label">款 GameJam 上线作品</div></div>
+  </div>
+</section>
+
+<!-- ======================= 关于 ======================= -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-index">01 / ABOUT</div>
+      <h2 class="sec-title">一个会自己写原型的策划</h2>
+      <p class="sec-desc">我的简历有点不典型：工程背景更重。但对我做的每一份设计来说，这是加分项。</p>
+    </div>
+    <div class="about-grid">
+      <ul class="about-list reveal">
+        <li>香港大学<b>计算机科学硕士</b>在读，本科东北大学<b>信息管理与信息系统</b>，2027 年 11 月毕业。求职方向<b>游戏策划</b>。</li>
+        <li>写策划案不会停在「手感要爽」这种话上：在 Unity 2D ACT 和 LevelRush 里，我把<b>攻击前摇、受击硬直、Hitstop、输入缓冲、招募牌库与波次 AI</b>一个参数一个参数调出来，因为它们都是我亲手实现的。</li>
+        <li>15 天 GameJam 里和文案、美术、音频协作，把横版叙事解谜《拾音者》做到 <b>TapTap 上线</b>；也把《星际争霸2》3v3 的 1445 局复盘做成了一套击杀报告工具。</li>
+        <li>3 段企业实习做的是大模型应用工程，真正练到的是<b>把模糊需求拆成系统、写成文档、按期交付</b>——这套方法我用在策划案和原型排期上一样成立。</li>
+        <li>所以我能<b>不排队等程序</b>：设计有疑问就自己做一版能跑的原型验证，改完再拿去讨论。也写过歌（《稻荷之夏》已在汽水音乐上架），愿意把表达这件事做到底。</li>
+      </ul>
+      <div class="about-side reveal">
+        <div class="info-card">
+          <div class="k">EDUCATION</div>
+          <div class="v">香港大学 · 计算机科学<small>硕士 · 2026.09 — 2027.11</small></div>
+        </div>
+        <div class="info-card">
+          <div class="k">EDUCATION</div>
+          <div class="v">东北大学 · 信息管理与信息系统<small>本科 · 2022.09 — 2026.06</small></div>
+        </div>
+        <div class="info-card">
+          <div class="k">TARGET ROLE</div>
+          <div class="v">游戏策划 · 战斗 / 系统<small>也看技术策划、AI 相关策划岗</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 作品 ======================= -->
+<section class="sec" id="works" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-index">02 / SELECTED WORKS</div>
+      <h2 class="sec-title">精选作品</h2>
+      <p class="sec-desc">前五个是游戏、GameJam 与星际 2 的玩法 / 数据项目，后三个是工程与 AI 项目——证明我能自己把设计跑起来。</p>
+    </div>
+
+    <div class="filter reveal" id="filter">
+      <button class="on" data-filter="all">全部 / ALL</button>
+      <button data-filter="game">游戏设计</button>
+      <button data-filter="tech">AI 与技术</button>
+    </div>
+
+    <div class="works-grid" id="worksGrid">
+
+      <!-- 01 LevelRush -->
+      <article class="work-card wide reveal" id="levelrush" data-cat="game">
+        <a class="work-media has-img" href="assets/levelrush_1.jpg" target="_blank" rel="noopener">
+          <img class="shot" src="assets/levelrush_1.jpg" alt="LevelRush 第一关沙漠场景实机截图" loading="lazy">
+          <div class="work-badges"><span class="badge game">UNITY · 动作 × 卡牌</span><span class="badge">个人项目</span></div>
+          <span class="work-no">01</span>
+          <div class="work-hover"><span>查看大图 →</span></div>
+        </a>
+        <div class="work-body">
+          <div class="work-top"><h3>LevelRush｜2D 动作 × 卡牌会战原型</h3><span class="work-year">2026.12</span></div>
+          <p class="work-desc">
+            把「<b>限时跑图拾金 → 投币招募布防 → 出牌召唤三波会战</b>」做成完整决策闭环：60 秒跑图攒金币，在招募点长按投币把单位加入牌库，会战按能量与时机出牌、召唤单位自动索敌。三关（沙漠 / 森林 / 城镇）靠金币投放与路线长度拉开差异。
+          </p>
+          <ul class="work-points">
+            <li><b>特色敌方 AI：</b>奶蛙「群体同化」链式传染、臭企鹅 Boss「三段飞踢 + 催眠叠层 + 同化变身」、热气球投弹手「抽卡式弹药 + 1% 核弹自爆」。</li>
+            <li><b>自研敌人状态机与阵营系统</b>（Unity 2022.3）：架势预警、击倒削韧、飞行减伤与落地破绽。</li>
+            <li><b>策划案 + 可玩原型 + 演示 PPT</b> 同步交付，覆盖三关与 3 类特色单位。</li>
+          </ul>
+          <div class="work-shots">
+            <a href="assets/levelrush_2.jpg" target="_blank" rel="noopener"><img src="assets/levelrush_2.jpg" alt="LevelRush 第二关森林场景" loading="lazy"></a>
+            <a href="assets/levelrush_3.jpg" target="_blank" rel="noopener"><img src="assets/levelrush_3.jpg" alt="LevelRush 第三关城镇场景" loading="lazy"></a>
+          </div>
+          <div class="work-foot">
+            <ul class="tags"><li class="hl">玩法闭环</li><li>卡牌会战</li><li>敌人 AI</li><li>Unity</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 拾音者 -->
+      <article class="work-card wide reveal" id="shiyinzhe" data-cat="game">
+        <a class="work-media has-img" href="assets/shiyinzhe_1.jpg" target="_blank" rel="noopener">
+          <img class="shot" src="assets/shiyinzhe_1.jpg" alt="拾音者游戏实机画面" loading="lazy">
+          <div class="work-badges"><span class="badge game">GODOT · 叙事解谜</span><span class="badge">GameJam #02 · TapTap 上线</span></div>
+          <span class="work-no">02</span>
+          <div class="work-hover"><span>查看大图 →</span></div>
+        </a>
+        <div class="work-body">
+          <div class="work-top"><h3>拾音者｜thatgamecompany 2026 GameJam #02</h3><span class="work-year">2026.10 – 2026.11</span></div>
+          <p class="work-desc">
+            以「<b>听</b>」为核心的横版叙事解谜：玩家背着小里拉琴走进被寂静吞没的山谷，靠听辨风中残留的错拍、断句与声部解开谜题。15 天 GameJam 周期，从概念到垂直切片再到可上架原型，已在 TapTap 上线（118 MB）。
+          </p>
+          <ul class="work-points">
+            <li><b>负责程序与核心系统</b>（Godot / GDScript）：角色移动与场景交互、关卡切换、听辨判定与像素演出串联成完整关卡流程。</li>
+            <li><b>音频驱动关卡逻辑：</b>配乐拆成多声部音轨，用统一节拍时钟对齐听辨窗口与反馈音，让听觉判定直接决定关卡推进。</li>
+            <li><b>跨职能协作：</b>与文案、美术、音频对齐世界观设定、资源规格与排期，用飞书排期表和问题清单控制 15 天交付节奏。</li>
+          </ul>
+          <div class="work-shots">
+            <a href="assets/shiyinzhe_2.jpg" target="_blank" rel="noopener"><img src="assets/shiyinzhe_2.jpg" alt="拾音者实机画面 2" loading="lazy"></a>
+            <a href="assets/shiyinzhe_3.jpg" target="_blank" rel="noopener"><img src="assets/shiyinzhe_3.jpg" alt="拾音者实机画面 3" loading="lazy"></a>
+          </div>
+          <div class="work-foot">
+            <ul class="tags"><li class="hl">Godot</li><li>GDScript</li><li>音频驱动</li><li>叙事解谜</li><li>跨职能协作</li></ul>
+            <div class="work-links">
+              <a class="work-link" href="https://www.taptap.cn/app/1039724" target="_blank" rel="noopener">TapTap 页面 ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 SC2 击杀报告 -->
+      <article class="work-card reveal" id="sc2-kill-report" data-cat="game">
+        <a class="work-media has-img" href="https://github.com/Sisyphos114/sc2-kill-report" target="_blank" rel="noopener">
+          <img class="shot" src="assets/sc2_report.jpg" alt="星际争霸2 3v3 录像击杀报告页面截图" loading="lazy">
+          <div class="work-badges"><span class="badge game">PYTHON · S2PROTOCOL</span><span class="badge">开源工具</span></div>
+          <span class="work-no">03</span>
+          <div class="work-hover"><span>查看 GitHub →</span></div>
+        </a>
+        <div class="work-body">
+          <div class="work-top"><h3>星际争霸2 3v3 录像击杀报告</h3><span class="work-year">2026.12</span></div>
+          <p class="work-desc">
+            用暴雪官方 <b>s2protocol</b> 解析当前版本 5.0.15 录像，一键生成可离线打开的 HTML 报告：<b>击杀矩阵、时间线、按资源价值加权的战损比</b>与兵种组合 × 时段分析，替代繁琐的人工复盘。
+          </p>
+          <ul class="work-points">
+            <li>支持单局复盘与最近 200 局批量汇总；对 <b>1445 局 3v3 模拟战</b>（人族 1221 局）做分时段统计，得出「前期机械地面 → 中后期空军」的实证结论。</li>
+            <li>把自动炮台等召唤物归并到对应单位口径（渡鸦逻辑），避免击杀榜被召唤物刷屏。</li>
+          </ul>
+          <div class="work-shots one">
+            <a href="assets/sc2_combo.jpg" target="_blank" rel="noopener"><img src="assets/sc2_combo.jpg" alt="1445 局兵种组合与时段分析报告截图" loading="lazy"></a>
+          </div>
+          <div class="work-foot">
+            <ul class="tags"><li class="hl">录像解析</li><li>数据可视化</li><li>复盘工具</li><li>Python</li></ul>
+            <div class="work-links">
+              <a class="work-link" href="https://github.com/Sisyphos114/sc2-kill-report" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 2D ACT Demo -->
+      <article class="work-card reveal" id="act-demo" data-cat="game">
+        <a class="work-media has-img" href="https://b23.tv/v1Kbe9m" target="_blank" rel="noopener">
+          <img class="shot" src="assets/act_cover.jpg" alt="2D ACT Demo 封面" loading="lazy">
+          <div class="work-badges"><span class="badge game">UNITY · 2D ACT</span><span class="badge">个人项目</span></div>
+          <span class="work-no">04</span>
+          <div class="work-hover"><span>看演示视频 →</span></div>
+        </a>
+        <div class="work-body">
+          <div class="work-top"><h3>2D 横版动作 · 战斗手感原型</h3><span class="work-year">2026.09 – 至今</span></div>
+          <p class="work-desc">
+            从「砍上去要有重量」倒推的一套战斗：给每招定<b>前摇 / 受击硬直 / 取消窗口</b>，加入<b>输入缓冲、Hitstop 与受击位移</b>做反馈层次，再自己写 FSM 与 Hitbox / Hurtbox 判定把参数跑起来验证。
+          </p>
+          <ul class="work-points">
+            <li>RuleTile / RealTile 场景工作流；水面反射、水下染色等自定义 Shader。</li>
+            <li>AI 像素素材管线：参考图定为造型真源 → AI 出片 → 逐帧提取 → 接入 Unity 动画。</li>
+          </ul>
+          <div class="work-shots one">
+            <a href="assets/act_gameplay.jpg" target="_blank" rel="noopener"><img src="assets/act_gameplay.jpg" alt="2D ACT Demo 实机画面：无敌帧区间演示" loading="lazy"></a>
+          </div>
+          <div class="work-foot">
+            <ul class="tags"><li class="hl">战斗设计</li><li>手感调参</li><li>帧数据</li><li>Hitbox</li></ul>
+            <div class="work-links">
+              <a class="work-link" href="https://b23.tv/v1Kbe9m" target="_blank" rel="noopener">B 站演示 ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 SC2 LLM bot -->
+      <article class="work-card reveal" id="sc2-llm-bot" data-cat="game">
+        <a class="work-media has-img" href="https://github.com/Sisyphos114/sc2-mesugaki-bot" target="_blank" rel="noopener">
+          <img class="shot" src="assets/sc2bot.jpg" alt="星际争霸2 本地 LLM 对手对局截图" loading="lazy">
+          <div class="work-badges"><span class="badge game">PYTHON-SC2 · LLM AGENT</span><span class="badge">个人项目</span></div>
+          <span class="work-no">05</span>
+          <div class="work-hover"><span>查看 GitHub →</span></div>
+        </a>
+        <div class="work-body">
+          <div class="work-top"><h3>星际争霸2 · 本地 LLM 对手</h3><span class="work-year">2026.11</span></div>
+          <p class="work-desc">
+            设计「<b>大脑—手</b>」分层的 AI 对手：本地大模型每 20 秒读取局势摘要（人口、农民、基地、矿气、部队构成、可见敌兵），返回战术指令与台词；确定性脚本负责补农、开矿、造兵、侦察与攻防。
+          </p>
+          <div class="result">本地 GGUF 推理 · OpenAI 兼容接口 · 人类 vs Bot 实战</div>
+          <div class="work-foot">
+            <ul class="tags"><li class="hl">LLM Agent</li><li>python-sc2</li><li>llama.cpp</li></ul>
+            <div class="work-links">
+              <a class="work-link" href="https://github.com/Sisyphos114/sc2-mesugaki-bot" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 RAG-Agent -->
+      <article class="work-card reveal" id="rag-agent" data-cat="tech">
+        <a class="work-media" href="https://github.com/Sisyphos114/lkcoffee-aigc-demo" target="_blank" rel="noopener">
+          <div class="cover-art"></div>
+          <div class="work-badges"><span class="badge on">RAG · AGENT</span><span class="badge">脱敏复现</span></div>
+          <span class="work-no">06</span>
+          <div class="work-hover"><span>查看代码 →</span></div>
+        </a>
+        <div class="work-body">
+          <div class="work-top"><h3>企业知识库 RAG-Agent</h3><span class="work-year">2025</span></div>
+          <p class="work-desc">
+            企业内部知识库问答原型，参照实习项目脱敏重做。负责<b>文档解析、向量入库、检索召回</b>与标签分类模块，封装成业务接口供平台调用。同一套链路放进游戏，就是 <b>NPC 对话与玩法问答</b>的底座。
+          </p>
+          <div class="result">检索效率 +200% · 培训成本 -20%</div>
+          <div class="work-foot">
+            <ul class="tags"><li class="hl">RAG</li><li>Agent</li><li>Prompt 调优</li><li>向量检索</li></ul>
+            <div class="work-links">
+              <a class="work-link" href="https://github.com/Sisyphos114/lkcoffee-aigc-demo" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 07 运务自动化 -->
+      <article class="work-card reveal" id="data-automation" data-cat="tech">
+        <a class="work-media" href="https://github.com/Sisyphos114/lkcoffee-autodata" target="_blank" rel="noopener">
+          <div class="cover-art"></div>
+          <div class="work-badges"><span class="badge">数据链路 · 自动化</span><span class="badge">脱敏复现</span></div>
+          <span class="work-no">07</span>
+          <div class="work-hover"><span>查看代码 →</span></div>
+        </a>
+        <div class="work-body">
+          <div class="work-top"><h3>运务数据分析自动化链路</h3><span class="work-year">2025</span></div>
+          <p class="work-desc">
+            把原来靠手工跑的运务数据流程脚本化：<b>清洗、校验、汇总、出报表</b>全链路自动执行，运营侧不再重复搬数据，分析周期从「隔天出」压到「当天出」。
+          </p>
+          <div class="result">数据处理效率 +300%</div>
+          <div class="work-foot">
+            <ul class="tags"><li class="hl">Python 自动化</li><li>数据清洗</li><li>报表生成</li><li>流程重构</li></ul>
+            <div class="work-links">
+              <a class="work-link" href="https://github.com/Sisyphos114/lkcoffee-autodata" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 08 GGUF 推理服务 -->
+      <article class="work-card reveal" id="gguf-service" data-cat="tech">
+        <a class="work-media" href="https://github.com/Sisyphos114" target="_blank" rel="noopener">
+          <div class="cover-art"></div>
+          <div class="work-badges"><span class="badge on">LLM INFRA</span><span class="badge">企业项目</span></div>
+          <span class="work-no">08</span>
+          <div class="work-hover"><span>查看 GitHub →</span></div>
+        </a>
+        <div class="work-body">
+          <div class="work-top"><h3>GGUF 大模型推理管理服务</h3><span class="work-year">2024</span></div>
+          <p class="work-desc">
+            基于 <b>llama.cpp / Ollama / Docker</b> 封装多模型本地推理，开发 <b>gRPC</b> 服务接口，支持模型快速切换、<b>embedding 向量抽取</b>与文本生成能力，完成基础微调实验。
+          </p>
+          <div class="result">多 GGUF 模型热切换 · 业务侧直接调用</div>
+          <ul class="tags"><li class="hl">llama.cpp</li><li>Ollama</li><li>Docker</li><li>gRPC</li><li>Embedding</li></ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 经历 ======================= -->
+<section class="sec" id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-index">03 / EXPERIENCE</div>
+      <h2 class="sec-title">实习经历</h2>
+      <p class="sec-desc">从 15 天 GameJam 的团队交付，到三段大模型应用工程实习。</p>
+    </div>
+
+    <div class="timeline">
+      <article class="tl-item reveal">
+        <span class="tl-dot"></span>
+        <div class="tl-meta">2026.10 — 2026.11 · 15 天 GAME JAM</div>
+        <h3>程序 / 核心系统 <span class="tl-org">@ 《拾音者》· thatgamecompany 2026 GameJam #02</span></h3>
+        <ul class="tl-list">
+          <li>以「听」为核心的横版叙事解谜，负责 Godot 端<b>程序与核心系统</b>：角色移动与场景交互、关卡切换、听辨判定与像素演出。</li>
+          <li><b>音频驱动关卡逻辑</b>：配乐拆为多声部音轨，用统一节拍时钟对齐听辨窗口与反馈音。</li>
+          <li>与文案 / 美术 / 音频跨职能协作，<b>15 天</b>完成从概念到可上架原型，作品已在 <b>TapTap 上线</b>。</li>
+        </ul>
+        <ul class="tags"><li class="hl">Godot</li><li>GDScript</li><li>音频驱动</li><li>跨职能协作</li></ul>
+      </article>
+
+      <article class="tl-item reveal">
+        <span class="tl-dot"></span>
+        <div class="tl-meta">2025.01 — 2025.04</div>
+        <h3>运营训练侧 AIGC 应用开发实习生 <span class="tl-org">@ 瑞幸咖啡（厦门总部）</span></h3>
+        <ul class="tl-list">
+          <li>参与企业内部 <b>AIGC 平台</b>与<b>知识库 Agent 系统</b>建设，面向员工培训与知识检索场景。</li>
+          <li>参与瑞幸大学知识库平台搭建：完成知识库<b>数据标注、Prompt 调优</b>，构建企业内部 RAG-Agent 应用，降低员工培训成本约 <b>20%</b>。</li>
+          <li>搭建运务数据自动化预处理脚本，实现分析链路自动化，数据处理效率提升 <b>300%</b>。</li>
+          <li>参与 AIGC 平台基础能力建设：<b>大模型部署、微调实验</b>、数据库标签分类模块开发，检索效率提升 <b>200%</b>。</li>
+        </ul>
+        <ul class="tags"><li class="hl">RAG-Agent</li><li>Prompt 调优</li><li>AIGC 平台</li><li>数据自动化</li></ul>
+      </article>
+
+      <article class="tl-item reveal">
+        <span class="tl-dot"></span>
+        <div class="tl-meta">2023.07 — 2025.01</div>
+        <h3>AI 应用开发实习生 <span class="tl-org">@ 深圳百人科技（香港科学园分部）</span></h3>
+        <ul class="tl-list">
+          <li>负责平台侧<b>大模型能力建设</b>、数据分析模块开发、接口服务开发。</li>
+          <li>大模型工程化部署：基于 <b>Docker / Ollama / llama.cpp</b> 完成 GGUF 量化模型本地部署与管理，完成推理封装与基础微调实验，落地行业大模型应用。</li>
+          <li>参与 <b>microSMART</b> 数据分析平台开发：实现 knedata、scarHRD 业务模块，完成功能开发与可视化展示。</li>
+          <li>基于 <b>gRPC</b> 对外提供服务接口；开发爬虫与 embedding 向量处理模块，打通内容生成与新用户对话问答链路。</li>
+        </ul>
+        <ul class="tags"><li class="hl">GGUF 量化部署</li><li>Ollama</li><li>llama.cpp</li><li>gRPC</li><li>Docker</li></ul>
+      </article>
+
+      <article class="tl-item reveal">
+        <span class="tl-dot"></span>
+        <div class="tl-meta">2023.03 — 2023.06</div>
+        <h3>互联网开发实习生 <span class="tl-org">@ 厦门润宇商业管理</span></h3>
+        <ul class="tl-list">
+          <li>使用机器学习完成<b>客户行为偏好分析</b>，辅助商业综合体商铺布局决策，优化管理层决策效率。</li>
+        </ul>
+        <ul class="tags"><li class="hl">机器学习</li><li>数据分析</li><li>业务建模</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 游戏 ======================= -->
+<section class="sec" id="player" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-index">04 / GAME LITERACY</div>
+      <h2 class="sec-title">玩的游戏，和从里面偷来的东西</h2>
+      <p class="sec-desc">不堆时长，只放真的玩进去了的那几款，以及我从它们身上拆出来的设计。</p>
+    </div>
+
+    <div class="play-grid">
+      <div class="panel reveal">
+        <div class="panel-head">游玩记录 <em>STEAM · 2026.12</em></div>
+        <div class="play-row">
+          <div class="pr-name">星际争霸2 StarCraft II<em>RTS · 兵种平衡与运营节奏</em></div>
+          <div class="pr-track"><i data-w="100"></i></div>
+          <span class="pr-hour">1504.3h</span>
+        </div>
+        <div class="play-row">
+          <div class="pr-name">Age of Empires IV<em>RTS · 经济系统与阵营平衡</em></div>
+          <div class="pr-track"><i data-w="76"></i></div>
+          <span class="pr-hour">865.2h</span>
+        </div>
+        <div class="play-row">
+          <div class="pr-name">Stellaris<em>4X 大战略 · 事件链与数值成长</em></div>
+          <div class="pr-track"><i data-w="36"></i></div>
+          <span class="pr-hour">189.9h</span>
+        </div>
+        <div class="play-row">
+          <div class="pr-name">黑神话：悟空<em>动作 ARPG · 架势与 Boss 设计</em></div>
+          <div class="pr-track"><i data-w="18"></i></div>
+          <span class="pr-hour">47.2h</span>
+        </div>
+        <div class="play-row">
+          <div class="pr-name">潜水员戴夫 Dave the Diver<em>独立游戏 · 玩法融合与核心循环</em></div>
+          <div class="pr-track"><i data-w="17"></i></div>
+          <span class="pr-hour">44.7h</span>
+        </div>
+        <div class="play-row">
+          <div class="pr-name">Dead or Alive 5 Last Round<em>格斗 · 连招与帧数表</em></div>
+          <div class="pr-track"><i data-w="16"></i></div>
+          <span class="pr-hour">41.6h</span>
+        </div>
+        <div class="play-row">
+          <div class="pr-name">空洞骑士 Hollow Knight<em>2D Metroidvania · 关卡节奏与受击反馈</em></div>
+          <div class="pr-track"><i data-w="10"></i></div>
+          <span class="pr-hour">常玩</span>
+        </div>
+        <div class="play-row">
+          <div class="pr-name">绝区零 Zenless Zone Zero<em>动作 · 连携战斗与打击感</em></div>
+          <div class="pr-track"><i data-w="10"></i></div>
+          <span class="pr-hour">常玩</span>
+        </div>
+        <div class="play-row">
+          <div class="pr-name">原神<em>开放世界 ARPG · 探索驱动与 Build</em></div>
+          <div class="pr-track"><i data-w="10"></i></div>
+          <span class="pr-hour">常玩</span>
+        </div>
+        <div class="play-row">
+          <div class="pr-name">崩坏：星穹铁道<em>回合制 RPG · 技能循环与配队</em></div>
+          <div class="pr-track"><i data-w="10"></i></div>
+          <span class="pr-hour">常玩</span>
+        </div>
+        <div class="note">时长来自 Steam 游戏库；未计时作品标为「常玩」</div>
+      </div>
+
+      <div class="panel reveal">
+        <div class="panel-head">口味分布 <em>GENRE TASTE</em></div>
+        <div class="taste-rows">
+          <div class="taste-row">
+            <div><span class="tl">RTS / 策略对抗</span><div class="taste-bar"><i data-w="92"></i></div></div>
+            <span class="taste-val">92</span>
+          </div>
+          <div class="taste-row">
+            <div><span class="tl">动作 / ACT</span><div class="taste-bar"><i data-w="86"></i></div></div>
+            <span class="taste-val">86</span>
+          </div>
+          <div class="taste-row">
+            <div><span class="tl">4X / 大战略</span><div class="taste-bar"><i data-w="74"></i></div></div>
+            <span class="taste-val">74</span>
+          </div>
+          <div class="taste-row">
+            <div><span class="tl">叙事解谜</span><div class="taste-bar"><i data-w="68"></i></div></div>
+            <span class="taste-val">68</span>
+          </div>
+          <div class="taste-row">
+            <div><span class="tl">开放世界 / 动作 RPG</span><div class="taste-bar"><i data-w="64"></i></div></div>
+            <span class="taste-val">64</span>
+          </div>
+        </div>
+        <div class="note">RTS 与动作是底色：星际 2 录像复盘、ACT 手感原型、GameJam 听辨节奏都从这里长出来</div>
+      </div>
+    </div>
+
+    <div class="case-grid reveal">
+      <div class="case-item">
+        <div class="case-head"><h4>星际争霸2 StarCraft II</h4><span class="case-hours">1504.3h</span></div>
+        <p>运营节奏、兵种克制与信息博弈是它的核心。我把这份执念做成了两个工具：<b>3v3 录像击杀报告</b>（1445 局的兵种 × 时段分析）与<b>本地 LLM 对手 bot</b>。</p>
+      </div>
+      <div class="case-item">
+        <div class="case-head"><h4>黑神话：悟空</h4><span class="case-hours">47.2h</span></div>
+        <p>Boss 战的架势切换、蓄力重击与见招拆招，让我确信「<b>前摇 / 预警 / 受击硬直</b>」是动作游戏的通用语言——在 ACT Demo 里把它们逐帧实现出来。</p>
+      </div>
+      <div class="case-item">
+        <div class="case-head"><h4>空洞骑士 Hollow Knight</h4><span class="case-hours">常玩</span></div>
+        <p>用关卡引导替代明示箭头，Boss 战讲究读招与节奏。<b>LevelRush 的三关路线差异</b>与《拾音者》的听辨节奏，都在用同一套「让玩家自己学会读」的设计语言。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 技能 ======================= -->
+<section class="sec" id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-index">05 / SKILLS</div>
+      <h2 class="sec-title">能力</h2>
+      <p class="sec-desc">橙色是能独立交付的，其余是能读懂、能改、能和对应岗位对话的。</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-group reveal">
+        <h4>DESIGN / 策划</h4>
+        <div class="chips">
+          <span class="core">战斗设计</span><span class="core">手感调参</span><span class="core">原型验证</span>
+          <span>关卡节奏</span><span>系统设计</span><span>数值平衡</span><span>策划案撰写</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>GAME / 开发</h4>
+        <div class="chips">
+          <span class="core">Unity</span><span class="core">C#</span><span class="core">Godot / GDScript</span>
+          <span>FSM 状态机</span><span>Hitbox 判定</span><span>Tilemap / RuleTile</span><span>Shader</span><span>动画状态机</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>AI / LLM</h4>
+        <div class="chips">
+          <span class="core">RAG</span><span>Agent</span><span>Prompt 调优</span>
+          <span>llama.cpp / Ollama</span><span>GGUF 量化</span><span>python-sc2</span><span>模型微调</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>BACKEND / DATA</h4>
+        <div class="chips">
+          <span class="core">Python</span><span>gRPC / REST</span><span>Docker</span>
+          <span>SQL</span><span>Pandas</span><span>s2protocol 录像解析</span><span>数据可视化</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>OTHER / 其他</h4>
+        <div class="chips">
+          <span class="core">Git</span><span>Java</span><span>C++</span>
+          <span>Figma</span><span>Pr / 剪辑</span><span>音乐制作</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 联系 ======================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-index reveal">06 / CONTACT</div>
+    <h2 class="reveal">如果你在找<br>能自己把设计跑起来的策划</h2>
+    <p class="lead reveal">求职方向：游戏策划（战斗 / 系统），2028 届。也在看技术策划与 AI 相关策划岗，欢迎直接发邮件。</p>
+
+    <div class="outlet-grid reveal">
+      <a class="outlet" href="https://github.com/Sisyphos114" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-4 1.5-4-2.5-6-3m12 5v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6-1.5 6-6.5a5 5 0 0 0-1.4-3.5 4.6 4.6 0 0 0-.1-3.5s-1.2-.4-3.5 1.4a12 12 0 0 0-6 0C6.6 1 5.4 1.4 5.4 1.4a4.6 4.6 0 0 0-.1 3.5A5 5 0 0 0 4 8.4c0 5 3 6.2 6 6.5a3.4 3.4 0 0 0-1 2.6V21"/></svg>
+        <div class="o-k">CODE</div>
+        <div class="o-v">GitHub</div>
+        <div class="o-d">@Sisyphos114</div>
+      </a>
+      <a class="outlet" href="https://b23.tv/v1Kbe9m" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9v7M8 6.5v.01M12 16v-4a2 2 0 0 1 4 0v4"/></svg>
+        <div class="o-k">VIDEO</div>
+        <div class="o-v">B 站</div>
+        <div class="o-d">西溪弗湿</div>
+      </a>
+      <a class="outlet" href="https://qishui.douyin.com/s/iXtHYCgv/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+        <div class="o-k">MUSIC</div>
+        <div class="o-v">《稻荷之夏》</div>
+        <div class="o-d">汽水音乐 · 已上架</div>
+      </a>
+      <a class="outlet" href="https://steamcommunity.com/profiles/76561199436201017/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="15" cy="9" r="2.2"/><path d="M4 15l4.5 1.8M9.5 17.5a2 2 0 1 1-3.8-1"/></svg>
+        <div class="o-k">PLAY</div>
+        <div class="o-v">Steam</div>
+        <div class="o-d">Sisyphos</div>
+      </a>
+    </div>
+
+    <div class="contact-row reveal">
+      <a href="mailto:1622562603@qq.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        1622562603@qq.com
+      </a>
+      <a href="tel:+8613515979620">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a13 13 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>
+        +86 135 1597 9620
+      </a>
+      <a href="resume.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+        简历 PDF
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <p>© 2026 戴润民 Runmin Dai · Designed &amp; Coded by myself</p>
+    <a href="#home" class="to-top">BACK TO TOP
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V4m0 0l-6 6m6-6l6 6"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var nav = document.getElementById("nav");
+  function onScroll(){ nav.classList.toggle("scrolled", window.scrollY > 20); }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  var menuBtn = document.getElementById("menuBtn");
+  var navLinks = document.getElementById("navLinks");
+  menuBtn.addEventListener("click", function(){ navLinks.classList.toggle("open"); });
+  navLinks.addEventListener("click", function(e){
+    if(e.target.tagName === "A") navLinks.classList.remove("open");
+  });
+
+  /* 滚动进场 */
+  var revealEls = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var el = en.target, parent = el.parentElement;
+          var idx = parent ? Array.prototype.indexOf.call(parent.children, el) : 0;
+          el.style.transitionDelay = Math.min(idx, 6) * 0.07 + "s";
+          el.classList.add("in");
+          ro.unobserve(el);
+        }
+      });
+    }, {threshold:.1, rootMargin:"0px 0px -60px 0px"});
+    revealEls.forEach(function(el){ ro.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* 导航高亮 */
+  var linkMap = {};
+  document.querySelectorAll(".nav-links a").forEach(function(a){
+    linkMap[a.getAttribute("href").slice(1)] = a;
+  });
+  if("IntersectionObserver" in window){
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          Object.keys(linkMap).forEach(function(k){ linkMap[k].classList.remove("active"); });
+          var a = linkMap[en.target.id];
+          if(a) a.classList.add("active");
+        }
+      });
+    }, {rootMargin:"-45% 0px -50% 0px"});
+    document.querySelectorAll("section[id]").forEach(function(s){ so.observe(s); });
+  }
+
+  /* 数字滚动 */
+  function countUp(el){
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if(isNaN(target)) return;
+    if(reduce){ el.textContent = target; return; }
+    var dur = 1400, start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var statBox = document.querySelector(".stats");
+  if(statBox && "IntersectionObserver" in window){
+    var sto = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          document.querySelectorAll("[data-count]").forEach(countUp);
+          sto.disconnect();
+        }
+      });
+    }, {threshold:.4});
+    sto.observe(statBox);
+  }
+
+  /* 进度条 */
+  var bars = document.querySelectorAll(".bar-fill, .taste-bar i, .pr-track i");
+  if("IntersectionObserver" in window){
+    var bo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var el = en.target;
+          setTimeout(function(){ el.style.width = el.getAttribute("data-w") + "%"; }, 100);
+          bo.unobserve(el);
+        }
+      });
+    }, {threshold:.35});
+    bars.forEach(function(b){ bo.observe(b); });
+  } else {
+    bars.forEach(function(b){ b.style.width = b.getAttribute("data-w") + "%"; });
+  }
+
+  /* 打字机 */
+  var typed = document.getElementById("typed");
+  var words = ["游戏策划", "战斗设计", "系统策划", "技术型策划"];
+  if(typed && !reduce){
+    var wi = 0, ci = 0, deleting = false;
+    (function loop(){
+      var w = words[wi];
+      typed.textContent = w.slice(0, ci);
+      var delay = deleting ? 50 : 90;
+      if(!deleting && ci === w.length){ deleting = true; delay = 1700; }
+      else if(deleting && ci === 0){ deleting = false; wi = (wi + 1) % words.length; delay = 240; }
+      else { ci += deleting ? -1 : 1; }
+      setTimeout(loop, delay);
+    })();
+  }
+
+  /* 筛选 */
+  var filter = document.getElementById("filter");
+  if(filter){
+    filter.addEventListener("click", function(e){
+      var btn = e.target.closest("button");
+      if(!btn) return;
+      filter.querySelectorAll("button").forEach(function(b){ b.classList.remove("on"); });
+      btn.classList.add("on");
+      var f = btn.getAttribute("data-filter");
+      document.querySelectorAll(".work-card").forEach(function(card){
+        card.classList.toggle("hide", !(f === "all" || card.getAttribute("data-cat") === f));
+      });
+    });
+  }
+
+  /* 简历未就绪时优雅降级；同时把分享码带上，否则静态网关会拒绝直接访问 */
+  (function(){
+    var links = [].slice.call(document.querySelectorAll('a[href="resume.pdf"]'));
+    if(!links.length) return;
+    var target = "resume.pdf" + (location.search || "");
+    links.forEach(function(a){ a.setAttribute("href", target); });
+    if(location.protocol === "file:") return;
+    function fallback(){
+      links.forEach(function(a){
+        a.setAttribute("href", "mailto:1622562603@qq.com?subject=" + encodeURIComponent("索要简历 · 戴润民"));
+        [].slice.call(a.childNodes).forEach(function(n){
+          if(n.nodeType === 3 && n.nodeValue.trim()) n.nodeValue = "邮件索要简历";
+        });
+      });
+    }
+    fetch(target, {method:"HEAD", cache:"no-store"})
+      .then(function(r){ if(!r.ok) fallback(); })
+      .catch(fallback);
+  })();
+
+  /* 光标 + 光晕 */
+  var hero = document.querySelector(".hero");
+  var cursor = document.getElementById("cursor");
+  if(window.matchMedia("(pointer:fine)").matches && hero){
+    hero.addEventListener("mousemove", function(e){
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      hero.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+    window.addEventListener("mousemove", function(e){
+      cursor.style.left = e.clientX + "px";
+      cursor.style.top = e.clientY + "px";
+    });
+    document.addEventListener("mouseover", function(e){
+      if(e.target.closest("a,button,.work-card")) cursor.classList.add("hot");
+    });
+    document.addEventListener("mouseout", function(e){
+      if(e.target.closest("a,button,.work-card")) cursor.classList.remove("hot");
+    });
+  }
+
+  /* 粒子 */
+  var canvas = document.getElementById("dots");
+  if(canvas && !reduce){
+    var ctx = canvas.getContext("2d");
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, pts = [], raf = null, visible = true;
+
+    function resize(){
+      var r = canvas.getBoundingClientRect();
+      W = r.width; H = r.height;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.min(Math.round(W * H / 16000), 90);
+      pts = [];
+      for(var i = 0; i < count; i++){
+        pts.push({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
+          r: Math.random() * 1.5 + .5, a: Math.random() * .5 + .15
+        });
+      }
+    }
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+      for(var i = 0; i < pts.length; i++){
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if(p.x < 0 || p.x > W) p.vx *= -1;
+        if(p.y < 0 || p.y > H) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,140,105," + p.a + ")";
+        ctx.fill();
+      }
+      for(var j = 0; j < pts.length; j++){
+        for(var k = j + 1; k < pts.length; k++){
+          var dx = pts[j].x - pts[k].x, dy = pts[j].y - pts[k].y;
+          var d2 = dx * dx + dy * dy;
+          if(d2 < 13000){
+            ctx.beginPath();
+            ctx.moveTo(pts[j].x, pts[j].y);
+            ctx.lineTo(pts[k].x, pts[k].y);
+            ctx.strokeStyle = "rgba(255,140,105," + (0.1 * (1 - d2 / 13000)) + ")";
+            ctx.lineWidth = .6;
+            ctx.stroke();
+          }
+        }
+      }
+      if(visible) raf = requestAnimationFrame(draw);
+    }
+    resize(); draw();
+    window.addEventListener("resize", function(){
+      cancelAnimationFrame(raf); resize(); if(visible) draw();
+    });
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          visible = en.isIntersecting;
+          if(visible){ cancelAnimationFrame(raf); draw(); }
+        });
+      }, {threshold:0}).observe(canvas);
+    }
+  }
+})();
+</script>
+</body>
+</html>
