@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>戴润民 · 游戏策划作品集｜战斗 / 系统设计</title>
-<meta name="description" content="戴润民（Sisyphos）· 香港大学计算机科学硕士在读。求职方向：游戏策划（战斗 / 系统）。能自己写原型验证设计的策划，Unity 2D ACT 项目作者。2028 届。">
+<meta name="description" content="戴润民（Sisyphos）· 香港大学计算机科学硕士在读。求职方向：游戏策划（战斗 / 系统）。能自己写原型验证设计的策划，Unity 2D ACT 与 CharaStudioVR 插件作者。2028 届。">
 <meta property="og:title" content="戴润民 Sisyphos · 游戏策划作品集">
-<meta property="og:description" content="香港大学 CS 硕士在读 · 求职游戏策划 · 会写代码的战斗/系统策划 · Unity 2D ACT 项目作者">
+<meta property="og:description" content="香港大学 CS 硕士在读 · 求职游戏策划 · 会写代码的战斗/系统策划 · Unity 2D ACT 与 VR 交互插件作者">
 <meta property="og:type" content="website">
 
 <!--
@@ -589,7 +589,7 @@ footer{border-top:1px solid var(--line);padding:30px 0}
       </div>
       <p class="hero-desc">
         香港大学计算机科学硕士在读。求职方向是<b>游戏策划（战斗 / 系统）</b>。
-        做过 2D 动作原型、GameJam 上线作品和星际 2 录像分析工具——从 <b>状态机、Hitbox 判定到 Hitstop 手感</b>都自己写；
+        做过 2D 动作原型、GameJam 上线作品、星际 2 录像分析工具和 VR 工作室插件——从 <b>状态机、Hitbox 判定到 Hitstop 手感</b>都自己写；
         也做过 3 段大模型应用工程实习，习惯把方案写成文档、再用原型验证一遍。
       </p>
       <div class="hero-cta">
@@ -640,7 +640,7 @@ footer{border-top:1px solid var(--line);padding:30px 0}
 <!-- ======================= 战绩 ======================= -->
 <section class="stats">
   <div class="stats-grid">
-    <div class="stat"><div class="stat-num"><span data-count="8">0</span></div><div class="stat-label">个完整项目</div></div>
+    <div class="stat"><div class="stat-num"><span data-count="10">0</span></div><div class="stat-label">个完整项目</div></div>
     <div class="stat"><div class="stat-num"><span data-count="3">0</span></div><div class="stat-label">段企业实习</div></div>
     <div class="stat"><div class="stat-num"><span data-count="3">0</span></div><div class="stat-label">套 Unity 原型</div></div>
     <div class="stat"><div class="stat-num"><span data-count="1">0</span></div><div class="stat-label">款 GameJam 上线作品</div></div>
@@ -661,6 +661,7 @@ footer{border-top:1px solid var(--line);padding:30px 0}
         <li>写策划案不会停在「手感要爽」这种话上：在 Unity 2D ACT 和 LevelRush 里，我把<b>攻击前摇、受击硬直、Hitstop、输入缓冲、招募牌库与波次 AI</b>一个参数一个参数调出来，因为它们都是我亲手实现的。</li>
         <li>15 天 GameJam 里和文案、美术、音频协作，把横版叙事解谜《拾音者》做到 <b>TapTap 上线</b>；也把《星际争霸2》3v3 的 1445 局复盘做成了一套击杀报告工具。</li>
         <li>3 段企业实习做的是大模型应用工程，真正练到的是<b>把模糊需求拆成系统、写成文档、按期交付</b>——这套方法我用在策划案和原型排期上一样成立。</li>
+        <li>最近把兴趣做成了工具：给 CharaStudioVR 写了一套 <b>VR 交互增强插件</b>——角色动作菜单、视线跟随主面板、走位与姿态平滑过渡、动作循环修复、角色语音联动，都是自己拆问题、写 C# 补丁、进 VR 实测出来的。</li>
         <li>所以我能<b>不排队等程序</b>：设计有疑问就自己做一版能跑的原型验证，改完再拿去讨论。也写过歌（《稻荷之夏》已在汽水音乐上架），愿意把表达这件事做到底。</li>
       </ul>
       <div class="about-side reveal">
@@ -687,7 +688,7 @@ footer{border-top:1px solid var(--line);padding:30px 0}
     <div class="sec-head reveal">
       <div class="sec-index">02 / SELECTED WORKS</div>
       <h2 class="sec-title">精选作品</h2>
-      <p class="sec-desc">前六个是游戏、GameJam、星际 2 与 Beat Saber 谱面工程项目，后三个是工程与 AI 项目——证明我能自己把设计跑起来。</p>
+      <p class="sec-desc">前七个是游戏、GameJam、VR 交互、星际 2 与 Beat Saber 谱面工程项目，后三个是工程与 AI 项目——证明我能自己把设计跑起来。</p>
     </div>
 
     <div class="filter reveal" id="filter">
@@ -873,12 +874,39 @@ footer{border-top:1px solid var(--line);padding:30px 0}
         </div>
       </article>
 
-      <!-- 07 RAG-Agent -->
+      <!-- 07 CharaStudio VR Toolkit -->
+      <article class="work-card reveal" id="chara-studio-vr" data-cat="game">
+        <a class="work-media has-img" href="https://github.com/Sisyphos114/chara-studio-vr-toolkit" target="_blank" rel="noopener">
+          <img class="shot" src="assets/vrtoolkit_cover.jpg" alt="CharaStudio VR Toolkit 功能示意封面" loading="lazy">
+          <div class="work-badges"><span class="badge game">UNITY · VR 交互</span><span class="badge">开源工具</span></div>
+          <span class="work-no">07</span>
+          <div class="work-hover"><span>查看 GitHub →</span></div>
+        </a>
+        <div class="work-body">
+          <div class="work-top"><h3>CharaStudio VR Toolkit｜VR 动作菜单与视线面板</h3><span class="work-year">2026.12 – 2027.01</span></div>
+          <p class="work-desc">
+            给 CharaStudioVR 写的一套 <b>VR 交互增强插件</b>（C# / BepInEx / Harmony）：用控制器指向角色轻按扳机，即可呼出世界空间动作菜单；选中动作后，角色从当前位置平滑走到玩家面前并衔接姿态，也支持从 VMD 舞蹈自然切回。
+          </p>
+          <ul class="work-points">
+            <li><b>视线跟随主面板：</b>把基础面板投射到视线正前方并同步头部朝向，躺姿或坐姿也能直接操作，不用再调整到水平面。</li>
+            <li><b>动作播放修复与联动：</b>自动开启动作循环开关，解决播放一次后停在末帧的问题；按角色性格与动作类型匹配游戏原版语音，并随行走与动作切换自动启停。</li>
+            <li><b>工程实现：</b>三级分组 / 分类 / 动作菜单与中文标签、射线与面板平面求交、角色与 UI 命中距离判断、GuideObject 走位、姿态 smoothstep 融合，以及 VMD 控制器反射协调。</li>
+          </ul>
+          <div class="work-foot">
+            <ul class="tags"><li class="hl">VR 交互</li><li>C#</li><li>BepInEx</li><li>Unity</li><li>工具链</li></ul>
+            <div class="work-links">
+              <a class="work-link" href="https://github.com/Sisyphos114/chara-studio-vr-toolkit" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 08 RAG-Agent -->
       <article class="work-card reveal" id="rag-agent" data-cat="tech">
         <a class="work-media" href="https://github.com/Sisyphos114/lkcoffee-aigc-demo" target="_blank" rel="noopener">
           <div class="cover-art"></div>
           <div class="work-badges"><span class="badge on">RAG · AGENT</span><span class="badge">脱敏复现</span></div>
-          <span class="work-no">07</span>
+          <span class="work-no">08</span>
           <div class="work-hover"><span>查看代码 →</span></div>
         </a>
         <div class="work-body">
@@ -896,12 +924,12 @@ footer{border-top:1px solid var(--line);padding:30px 0}
         </div>
       </article>
 
-      <!-- 08 运务自动化 -->
+      <!-- 09 运务自动化 -->
       <article class="work-card reveal" id="data-automation" data-cat="tech">
         <a class="work-media" href="https://github.com/Sisyphos114/lkcoffee-autodata" target="_blank" rel="noopener">
           <div class="cover-art"></div>
           <div class="work-badges"><span class="badge">数据链路 · 自动化</span><span class="badge">脱敏复现</span></div>
-          <span class="work-no">08</span>
+          <span class="work-no">09</span>
           <div class="work-hover"><span>查看代码 →</span></div>
         </a>
         <div class="work-body">
@@ -919,12 +947,12 @@ footer{border-top:1px solid var(--line);padding:30px 0}
         </div>
       </article>
 
-      <!-- 09 GGUF 推理服务 -->
+      <!-- 10 GGUF 推理服务 -->
       <article class="work-card reveal" id="gguf-service" data-cat="tech">
         <a class="work-media" href="https://github.com/Sisyphos114" target="_blank" rel="noopener">
           <div class="cover-art"></div>
           <div class="work-badges"><span class="badge on">LLM INFRA</span><span class="badge">企业项目</span></div>
-          <span class="work-no">09</span>
+          <span class="work-no">10</span>
           <div class="work-hover"><span>查看 GitHub →</span></div>
         </a>
         <div class="work-body">
