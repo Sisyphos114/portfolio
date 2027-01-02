@@ -687,7 +687,7 @@ footer{border-top:1px solid var(--line);padding:30px 0}
     <div class="sec-head reveal">
       <div class="sec-index">02 / SELECTED WORKS</div>
       <h2 class="sec-title">精选作品</h2>
-      <p class="sec-desc">前五个是游戏、GameJam 与星际 2 的玩法 / 数据项目，后三个是工程与 AI 项目——证明我能自己把设计跑起来。</p>
+      <p class="sec-desc">前六个是游戏、GameJam、星际 2 与 Beat Saber 谱面工程项目，后三个是工程与 AI 项目——证明我能自己把设计跑起来。</p>
     </div>
 
     <div class="filter reveal" id="filter">
@@ -842,12 +842,43 @@ footer{border-top:1px solid var(--line);padding:30px 0}
         </div>
       </article>
 
-      <!-- 06 RAG-Agent -->
+      <!-- 06 Beat Saber 主题特效谱 -->
+      <article class="work-card reveal" id="beatsaber-fx" data-cat="game">
+        <a class="work-media has-img" href="assets/beatsaber_1.jpg" target="_blank" rel="noopener">
+          <img class="shot" src="assets/beatsaber_1.jpg" alt="Beat Saber《Tracer》太空机战特效谱场景预览" loading="lazy">
+          <div class="work-badges"><span class="badge game">BEAT SABER · 特效谱</span><span class="badge">个人项目</span></div>
+          <span class="work-no">06</span>
+          <div class="work-hover"><span>查看大图 →</span></div>
+        </a>
+        <div class="work-body">
+          <div class="work-top"><h3>Beat Saber 主题特效谱｜Noodle × Chroma 舞台管线</h3><span class="work-year">2026.12 – 2027.01</span></div>
+          <p class="work-desc">
+            不依赖 Unity 编辑器，用 Python 直接生成带主题舞台的谱面：从原曲做 <b>onset 检测 → 拍点对齐 → 分段能量分档</b>，写出 <b>3176 条 Chroma 灯光</b>；再用 <b>Noodle 障碍物方块</b>拼出随音乐飞过来的 3D 舞台——《Tracer》是《闪光的哈萨维》太空机战（Ξ高达 vs 梅萨），《Barricades》是进击的巨人的城墙、城门、石板路与升起的巨人。
+          </p>
+          <ul class="work-points">
+            <li><b>像素 → 3D 积木道具：</b>同色像素合并成最少矩形方块，逐部件设定厚度与前后偏移做浮雕；Ξ高达 72×80 格（约 470 块）、梅萨 56×72 格（约 412 块），带描边、装甲缝、独眼 / 眼部发光核心。</li>
+            <li><b>障碍物预算控制：</b>约 2.5 万个障碍物内平衡像素精度与同屏数量，改为「单台大机体近距飞越」的 hero pass；写回后重算 custom_level SHA1 并同步收藏夹。</li>
+            <li><b>离线 POV 预览渲染器：</b>numpy + PIL 做盒体透视渲染并贴 MV 帧，进游戏前检查时机、构图与遮挡。</li>
+          </ul>
+          <div class="work-shots">
+            <a href="assets/beatsaber_2.jpg" target="_blank" rel="noopener"><img src="assets/beatsaber_2.jpg" alt="Ξ高达 / 梅萨 / 指挥官型 3D 转台" loading="lazy"></a>
+            <a href="assets/beatsaber_3.jpg" target="_blank" rel="noopener"><img src="assets/beatsaber_3.jpg" alt="Tracer 特效谱元素图鉴" loading="lazy"></a>
+          </div>
+          <div class="work-foot">
+            <ul class="tags"><li class="hl">Chroma 灯光</li><li>Noodle Extensions</li><li>像素美术</li><li>Python 工具链</li></ul>
+            <div class="work-links">
+              <a class="work-link" href="https://github.com/Sisyphos114/beatsaber-fx" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 07 RAG-Agent -->
       <article class="work-card reveal" id="rag-agent" data-cat="tech">
         <a class="work-media" href="https://github.com/Sisyphos114/lkcoffee-aigc-demo" target="_blank" rel="noopener">
           <div class="cover-art"></div>
           <div class="work-badges"><span class="badge on">RAG · AGENT</span><span class="badge">脱敏复现</span></div>
-          <span class="work-no">06</span>
+          <span class="work-no">07</span>
           <div class="work-hover"><span>查看代码 →</span></div>
         </a>
         <div class="work-body">
@@ -865,12 +896,12 @@ footer{border-top:1px solid var(--line);padding:30px 0}
         </div>
       </article>
 
-      <!-- 07 运务自动化 -->
+      <!-- 08 运务自动化 -->
       <article class="work-card reveal" id="data-automation" data-cat="tech">
         <a class="work-media" href="https://github.com/Sisyphos114/lkcoffee-autodata" target="_blank" rel="noopener">
           <div class="cover-art"></div>
           <div class="work-badges"><span class="badge">数据链路 · 自动化</span><span class="badge">脱敏复现</span></div>
-          <span class="work-no">07</span>
+          <span class="work-no">08</span>
           <div class="work-hover"><span>查看代码 →</span></div>
         </a>
         <div class="work-body">
@@ -888,12 +919,12 @@ footer{border-top:1px solid var(--line);padding:30px 0}
         </div>
       </article>
 
-      <!-- 08 GGUF 推理服务 -->
+      <!-- 09 GGUF 推理服务 -->
       <article class="work-card reveal" id="gguf-service" data-cat="tech">
         <a class="work-media" href="https://github.com/Sisyphos114" target="_blank" rel="noopener">
           <div class="cover-art"></div>
           <div class="work-badges"><span class="badge on">LLM INFRA</span><span class="badge">企业项目</span></div>
-          <span class="work-no">08</span>
+          <span class="work-no">09</span>
           <div class="work-hover"><span>查看 GitHub →</span></div>
         </a>
         <div class="work-body">
