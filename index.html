@@ -640,7 +640,7 @@ footer{border-top:1px solid var(--line);padding:30px 0}
 <!-- ======================= 战绩 ======================= -->
 <section class="stats">
   <div class="stats-grid">
-    <div class="stat"><div class="stat-num"><span data-count="10">0</span></div><div class="stat-label">个完整项目</div></div>
+    <div class="stat"><div class="stat-num"><span data-count="11">0</span></div><div class="stat-label">个项目案例</div></div>
     <div class="stat"><div class="stat-num"><span data-count="3">0</span></div><div class="stat-label">段企业实习</div></div>
     <div class="stat"><div class="stat-num"><span data-count="3">0</span></div><div class="stat-label">套 Unity 原型</div></div>
     <div class="stat"><div class="stat-num"><span data-count="1">0</span></div><div class="stat-label">款 GameJam 上线作品</div></div>
@@ -688,12 +688,13 @@ footer{border-top:1px solid var(--line);padding:30px 0}
     <div class="sec-head reveal">
       <div class="sec-index">02 / SELECTED WORKS</div>
       <h2 class="sec-title">精选作品</h2>
-      <p class="sec-desc">前七个是游戏、GameJam、VR 交互、星际 2 与 Beat Saber 谱面工程项目，后三个是工程与 AI 项目——证明我能自己把设计跑起来。</p>
+      <p class="sec-desc">从战斗与系统原型到角色衍生设计，选一个项目查看设计取舍与验证过程。</p>
     </div>
 
     <div class="filter reveal" id="filter">
       <button class="on" data-filter="all">全部 / ALL</button>
       <button data-filter="game">游戏设计</button>
+      <button data-filter="art">角色衍生</button>
       <button data-filter="tech">AI 与技术</button>
     </div>
 
@@ -960,6 +961,14 @@ footer{border-top:1px solid var(--line);padding:30px 0}
           <div class="result">多 GGUF 模型热切换 · 业务侧直接调用</div>
           <ul class="tags"><li class="hl">llama.cpp</li><li>Ollama</li><li>Docker</li><li>gRPC</li><li>Embedding</li></ul>
         </div>
+      </article>
+      <article class="work-card wide reveal" id="asta" data-cat="art">
+        <a class="work-media has-img" href="asta/"><img class="shot" src="asta/hair.webp" alt="艾丝妲发型八向检查" loading="lazy"><div class="work-badges"><span class="badge on">1:12</span><span class="badge">角色衍生 · 数字原型</span></div><span class="work-no">11</span><div class="work-hover"><span>查看设计复盘 →</span></div></a>
+        <div class="work-body"><div class="work-top"><h3>艾丝妲｜可动布衣与分件设计</h3></div>
+        <p class="work-desc">缩小到 1:12，哪些细节决定玩家还能一眼认出角色？我把服装拆成 <b>42 个编号部件</b>，用抬臂姿势检查袖片，再从多个角度比较发饰和辫子的轮廓。</p>
+        <div class="result">42 项服装索引 · 29 个观察视角 · 7 件打印原型</div>
+        <div class="work-shots"><a href="asta/"><img src="asta/wear.webp" alt="穿着位置图"></a><a href="asta/#parts"><img src="asta/parts.webp" alt="七件分件"></a></div>
+        <div class="work-links"><a class="work-link" href="asta/">查看设计复盘 →</a><a class="work-link" href="https://github.com/Sisyphos114/beatsaber-fx/tree/main/portfolio/asta">GitHub ↗</a></div></div>
       </article>
 
     </div>

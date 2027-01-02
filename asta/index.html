@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>艾丝妲 · 1:12 可动布衣设计复盘｜戴润民</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1130px;padding:28px 5vw 72px;background:#101218;color:#f6f3ef;font:17px/1.85 system-ui,sans-serif}nav,.row{display:flex;gap:20px;flex-wrap:wrap}nav{justify-content:space-between}a,small{color:#ffb7c9;text-decoration:none}a:hover{text-decoration:underline}section,header,footer{border-top:1px solid #41424b;margin-top:38px;padding-top:32px}h1,h2{line-height:1.25;letter-spacing:-.03em;margin:14px 0}h1{font-size:clamp(34px,5vw,64px)}h2{font-size:clamp(24px,3vw,35px)}p{max-width:46em;color:#d4d4df}figure{margin:15px 0;flex:1 1 280px}img{width:100%;display:block;border-radius:10px}figcaption,footer{font-size:14px;color:#bcc0cd;margin-top:10px}b{color:#fff}small{letter-spacing:.12em}button{border:1px solid #666475;background:none;color:white;padding:10px 18px;border-radius:24px;cursor:pointer}button[aria-pressed=true]{background:#ffc1d1;color:#14151d}
+</style>
+<nav><a href="../#works">← 戴润民 / 游戏策划作品集</a><a href="#cloth">服装打板</a><a href="#hair">造型迭代</a><a href="#parts">装配验证</a></nav>
+<header><small>角色衍生设计　 /　 1:12　 /　 数字试样</small><h1>艾丝妲的衣服，缩小后怎么穿？</h1>
+<p>目标是让玩家能给现成的可动素体换装，抬起手臂时仍能辨认出艾丝妲。我把验收拆成三个问题：轮廓像不像、动作会不会受限、零件能不能装上。</p>
+<p><b>我的工作</b>　确定还原优先级、拆分需求、逐轮标注问题并选择版本。使用 Codex 辅助编写脚本、生成纸样、修改网格和渲染，参考 KK 社区二创 PMX。下图均为数字预览，可点击放大。</p>
+<a href="hair.webp"><img src="hair.webp" alt="头雕平视八方向"></a></header>
+<section id="cloth"><small>01　/　角色识别与动作检查</small><h2>先定腰线和裙摆，再拆 42 个部件</h2>
+<p>以头顶至鞋底为全高，从上往下量，参考图里腰带中心、黑金裙底和外摆下沿约在 31%、54%、63%。数字试样约为 32%、55%、63%。这是画面比例估读，实缝还要检查布料厚度和褶量。</p>
+<button aria-pressed="true" data-p="wear">穿着位置</button> <button aria-pressed="false" data-p="pattern">裁片索引</button> <button aria-pressed="false" data-p="fabric">彩印排版</button>
+<figure><a id="zoom" href="wear.webp"><img style="max-height:76vh;object-fit:contain;background:#f4f3f8" id="pic" src="wear.webp" alt="穿着位置"></a><figcaption>从成衣位置反查裁片编号。彩印图为展示缩略图，不能按原尺寸打印。</figcaption></figure>
+<div class="row"><figure><a href="test.webp"><img src="test.webp" alt="抬臂试样"></a><figcaption>抬臂 85°，观察袖片、肩口与悬带的相对位置。</figcaption></figure>
+<figure><a href="badge.webp"><img src="badge.webp" alt="工牌正反面"></a><figcaption>局部放大 · 25 号工牌</figcaption><h2>小尺寸下保留什么？</h2><p>胸前工牌缩小后，小字最先失去可读性。把头像、色条和背面标志作为主要识别点，细字用线条表示。下一步要通过试印判断头像轮廓能否保留。</p></figure></div></section>
+<section id="hair"><small>02　/　同角度对比</small><h2>薄圆环与连续发丝的取舍</h2>
+<p>只在两侧固定，能表现悬空感，但斜侧面能看到发丝断口。我选择保留中央开口，把上沿、右侧短杆和下沿接到发面。检查时固定相机，对照同一角度，避免把光影变化当作造型改善。</p>
+<figure><a href="ring.webp"><img src="ring.webp" alt="圆环修改前后"></a><figcaption>左为 Thread，右为 Link。整套模型共输出 29 个观察角度。</figcaption></figure></section>
+<section id="parts"><small>03　/　可替换结构</small><h2>已有面雕和后脑，新增件只做七个</h2>
+<figure><a href="parts.webp"><img src="parts.webp" alt="前后发、两只鞋、两个脚面和腰挂"></a><figcaption>上排为前后发。下排为左右高跟鞋、两个脚面连接件和腰挂。</figcaption></figure>
+<div class="row"><figure><a href="shoe.webp"><img src="shoe.webp" alt="鞋壳与脚面拆分"></a></figure><p><b>把尺寸风险留给小件。</b> 脚踝插孔直接开在鞋面上会破坏轮廓。把孔移到可换脚面，再用凸榫连接鞋壳。若脚桩尺寸不合，只需换脚面。<br><br><b>验证边界</b>　已检查网格闭合及数字装配干涉。30MS 普通耳接口有三档估算值，龙山脚孔有四档候选。下一步先印接口试件，再检验薄环强度、关节活动和站立稳定性。尚未实物试装或实缝。</p></div></section>
+<footer>《崩坏：星穹铁道》艾丝妲非官方同人练习，角色及原设计归原权利方。仅用于个人作品集展示。<br><a href="../#works">返回作品集</a>　·　<a href="https://github.com/Sisyphos114/beatsaber-fx/tree/main/portfolio/asta">GitHub 项目记录 ↗</a></footer>
+<script>document.querySelectorAll('button').forEach(b=>b.onclick=()=>{document.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));let im=document.querySelector('#pic');im.src=document.querySelector('#zoom').href=b.dataset.p+'.webp';im.alt=b.textContent})</script></html>
